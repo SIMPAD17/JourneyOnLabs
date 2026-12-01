@@ -89,7 +89,6 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 nav.site ul { list-style: none; display: flex; gap: 4px; padding: 0; }
 nav.site a { display: inline-block; padding: 10px 12px; border-radius: var(--radius); text-decoration: none; font-size: 15px; color: var(--muted); }
 nav.site a:hover { color: var(--fg); background: var(--panel); }
-nav.site a.hot { color: var(--fg); font-weight: 500; }
 @media (max-width: 560px) { nav.site li:not(:last-child) { display: none; } }
 
 /* hero */
@@ -122,46 +121,12 @@ nav.site a.hot { color: var(--fg); font-weight: 500; }
 .btn:hover { border-color: var(--accent, var(--muted)); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn.primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--fg)); }
-.btn.sale-btn { --accent: var(--fg); background: var(--fg); border-color: var(--fg); color: var(--bg); font-weight: 600; }
 @media (prefers-color-scheme: light) { .app-fea .btn.primary { background: var(--fea2); border-color: var(--fea2); color: #ffffff; } }
 
-/* Black Friday 2026: the band, the deal links and the badges carry data-sale; labs.js hides them after the sale, and they
-   come out of the page after 30 Nov 2026 */
-.sale { padding: 8px 0 56px; }
-.sale-card { position: relative; border-radius: 18px; padding: 28px 22px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
-@media (min-width: 720px) { .sale-card { padding: 36px 40px; } }
-.sale-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
-  background: linear-gradient(90deg, var(--cfd) 0 25%, var(--fea) 25% 50%, var(--heat) 50% 75%, var(--fields) 75% 100%); }
-.sale-head { display: grid; gap: 10px; }
-@media (min-width: 900px) { .sale-head { grid-template-columns: 1fr auto; align-items: end; gap: 24px; } }
-.sale h2 { font-size: clamp(26px, 3.4vw, 38px); text-wrap: balance; }
-.countdown { font-size: 15px; font-weight: 500; color: var(--fg); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); justify-self: start; }
-.codes { display: grid; gap: 12px; margin-top: 24px; }
-@media (min-width: 760px) { .codes { grid-template-columns: 1fr 1fr; } }
-.ticket { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px dashed var(--muted); border-radius: 12px; background: var(--panel2); }
-.ticket .code { font-family: var(--mono); font-weight: 500; font-size: clamp(16px, 2vw, 19px); letter-spacing: .03em; color: var(--fg); }
-.ticket .what { font-size: 15px; color: var(--muted); flex: 1; }
-.copy { font: inherit; font-size: 14px; font-weight: 500; min-height: 40px; min-width: 72px; padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
-.copy:hover { border-color: var(--muted); }
-.copy.done { border-color: var(--fields); }
-.sale .fine { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 64em; }
-.deals { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 10px; }
-@media (min-width: 760px) { .deals { grid-template-columns: 1fr 1fr; } }
-.deals li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--line2); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); flex-wrap: wrap; }
-.deals .who { display: flex; align-items: center; gap: 10px; flex: 1 1 160px; font-weight: 600; }
-.deals .who img { width: 36px; height: 36px; border-radius: 22.4%; }
-.deals .btn { min-height: 44px; padding: 8px 12px; font-size: 14px; flex: 1 1 120px; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--panel); }
-
-/* phones: the code boxes stack the code over its description with the button beside them; the clip labels keep only the
-   app's name; the countdown is a rounded box when it wraps */
+/* phones: the clip labels keep only the app's name */
 @media (max-width: 559px) {
-  .ticket { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
-  .ticket .code { grid-column: 1; grid-row: 1; overflow-wrap: anywhere; }
-  .ticket .what { grid-column: 1; grid-row: 2; }
-  .ticket .copy { grid-column: 2; grid-row: 1 / span 2; }
   .tile figcaption { font-size: 12px; padding: 4px 8px; left: 6px; bottom: 6px; }
   .tile figcaption .ex { display: none; }
-  .countdown { border-radius: 12px; }
 }
 
 /* apps */
@@ -191,8 +156,6 @@ nav.site a.hot { color: var(--fg); font-weight: 500; }
 .verified strong { color: var(--fg); font-weight: 600; }
 .free { margin-top: 12px; font-size: 15px; color: var(--muted); }
 .copytext .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; font-weight: 500; text-decoration: none; padding: 7px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
-.badge:hover { border-color: var(--accent); }
 
 /* footer */
 footer.site { border-top: 1px solid var(--line2); padding: 32px 0 44px; color: var(--muted); font-size: 14px; }
@@ -217,14 +180,6 @@ footer.site p + p { margin-top: 8px; }
 .hero .wrap { display: block; }
 .hero-text { max-width: 600px; }
 @media (min-width: 900px) { .hero { padding: 88px 0 96px; min-height: 620px; } }
-
-/* the sale's time bar, in the style of a result's color legend (Thursday to the end of Monday) */
-.legend { margin-top: 20px; }
-.legend .bar { position: relative; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--fea), var(--fields), var(--cfd), var(--heat)); }
-.legend .now { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--fg); box-shadow: 0 0 0 2px var(--panel); }
-.legend .ticks { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.legend .ticks span { text-align: center; border-left: 1px solid var(--line); }
-.legend .ticks span:first-child { border-left: 0; }
 
 /* each app's section: a faint backdrop of its physics (make-patterns.mjs), under the recording's side */
 .feature { position: relative; isolation: isolate; }
